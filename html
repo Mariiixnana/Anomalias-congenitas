@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluador de Riesgo Prenatal - UNMSM</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; padding: 20px; color: #333; }
+        .container { max-width: 600px; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin: 0 auto; }
+        h1 { text-align: center; color: #003366; font-size: 22px; margin-bottom: 5px; }
+        h2 { text-align: center; color: #666; font-size: 14px; margin-top: 0; margin-bottom: 25px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input[type="number"], select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .checkbox-group input { width: 18px; height: 18px; }
+        button { width: 100%; background-color: #003366; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 15px; }
+        button:hover { background-color: #002244; }
+        #reporte { margin-top: 25px; padding: 20px; border-radius: 6px; display: none; text-align: center; }
+        .critico { background-color: #ffe6e6; border: 2px solid #ff4d4d; color: #cc0000; }
+        .moderado { background-color: #fff3cd; border: 2px solid #ffc107; color: #856404; }
+        .basal { background-color: #d4edda; border: 2px solid #28a745; color: #155724; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>SISTEMA EXPERTO: EVALUADOR DE RIESGO PRENATAL DE ANOMALÍAS CONGÉNITAS</h1>
+    <h2>Computación Científica - UNMSM</h2>
+    
+    <div class="form-group">
+        <label for="edadMadre">Edad de la madre (en años):</label>
+        <input type="number" id="edadMadre" value="25" min="1">
+    </div>
+
+    <div class="form-group">
+        <label for="imcMaterno">Índice de Masa Corporal (IMC):</label>
+        <input type="number" id="imcMaterno" value="22" min="1">
+    </div>
+
+    <div class="form-group">
+        <label for="nivelPappa">Nivel de proteína PAPP-A (en MoM):</label>
+        <input type="number" id="nivelPappa" value="1.0" step="0.1" min="0">
+    </div>
+
+    <hr>
+
+    <div class="checkbox-group">
+        <input type="checkbox" id="tieneAntecedentes">
+        <label for="tieneAntecedentes">¿Antecedentes familiares directos de anomalías congénitas?</label>
+    </div>
+
+    <div class="checkbox-group">
+        <input type="checkbox" id="expTeratogenos">
+        <label for="expTeratogenos">¿Hubo exposición a teratógenos (químicos/radiación)?</label>
+    </div>
+
+    <div class="checkbox-group">
+        <input type="checkbox" id="tomaAcidoFolico" checked>
+        <label for="tomaAcidoFolico">¿Consumió ácido fólico de forma preventiva?</label>
+    </div>
+
+    <div class="checkbox-group">
+        <input type="checkbox" id="tieneInfeccionTorch">
+        <label for="tieneInfeccionTorch">¿Presenta infección activa del perfil TORCH?</label>
+    </div>
+
+    <button onclick="calcularRiesgo()">Calcular Evaluación Clínica</button>
+
+    <div id="reporte">
+        <h3 style="margin-top:0;">REPORTE DE EVALUACIÓN PRENATAL</h3>
+        <p id="resultadoPorcentaje" style="font-size: 20px; font-weight: bold;"></p>
+        <p id="resultadoAccion" style="font-size: 16px; font-weight: 500;"></p>
+    </div>
+</div>
+
+<script>
+function calcularRiesgo() {
+    // 1. CAPTURA DE DATOS
+    let edadMadre = parseInt(document.getElementById('edadMadre').value) || 0;
+    let imcMaterno = parseInt(document.getElementById('imcMaterno').value) || 0;
+    let nivelPappa = parseFloat(document.getElementById('nivelPappa').value) || 0;
+    
+    let tieneAntecedentes = document.getElementById('tieneAntecedentes').checked;
+    let expTeratogenos = document.getElementById('expTeratogenos').checked;
+    let tomaAcidoFolico = document.getElementById('tomaAcidoFolico').checked;
+    let tieneInfeccionTorch = document.getElementById('tieneInfeccionTorch').checked;
+
+    let puntajeRiesgo = 0.0;
+
+    // 2. TU LÓGICA DE C++ TRADUCIDA (Es idéntica)
+    if (edadMadre >= 35) {
+        puntajeRiesgo += 25.0;
+    } else if (edadMadre >= 30) {
+        puntajeRiesgo += 10.0;
+    }
+    
+    if (imcMaterno >= 30) {
+        puntajeRiesgo += 10.0;
+    }
+
+    if (nivelPappa < 0.4) {
+        puntajeRiesgo += 25.0;
+    }
+    
+    if (tieneInfeccionTorch) {
+        puntajeRiesgo += 15.0;
+    }
+
+    if (tieneAntecedentes) {
+        puntajeRiesgo += 20.0;
+    }
+
+    if (expTeratogenos) {
+        puntajeRiesgo += 15.0;
+    }
+    
+    if (!tomaAcidoFolico) { // Si NO tomó ácido fólico
+        puntajeRiesgo += 10.0;
+    }
+
+    if (puntajeRiesgo > 100.0) {
+        puntajeRiesgo = 100.0;
+    }
+
+    // 3. MOSTRAR RESULTADOS VISUALES
+    let reporteDiv = document.getElementById('reporte');
+    let resPorcentaje = document.getElementById('resultadoPorcentaje');
+    let resAccion = document.getElementById('resultadoAccion');
+
+    resPorcentaje.innerText = "Índice de Riesgo Estimado: " + puntajeRiesgo.toFixed(1) + "%";
+    reporteDiv.style.display = "block";
+
+    // Aplicar estilos de color según tus condicionales
+    if (puntajeRiesgo >= 65.0) {
+        reporteDiv.className = "critico";
+        resAccion.innerText = "RIESGO CRÍTICO / ELEVADO.\nAcción: Se sugiere interconsulta urgente con Genética Médica.";
+    } else if (puntajeRiesgo >= 35.0) {
+        reporteDiv.className = "moderado";
+        resAccion.innerText = "RIESGO MODERADO.\nAcción: Se recomienda seguimiento ecográfico detallado.";
+    } else {
+        reporteDiv.className = "basal";
+        resAccion.innerText = "RIESGO BASAL ESTÁNDAR.\nAcción: Continuar con los controles prenatales de rutina.";
+    }
+}
+</script>
+
+</body>
+</html>
