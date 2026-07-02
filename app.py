@@ -52,9 +52,9 @@ def main():
         puntajeRiesgo = 100.0
 
     # 4. DESPLIEGUE DEL REPORTE CLÍNICO FINAL
-    print("\n=========================================================")
+    print("\n---------------------------------------------------------")
     print("            REPORTE DE EVALUACION PRENATAL               ")
-    print("=========================================================")
+    print("---------------------------------------------------------")
     print(f"Indice de Riesgo Estimado: {puntajeRiesgo}%")
     print("---------------------------------------------------------")
     print("Clasificacion Clinica: ", end="")
@@ -70,7 +70,7 @@ def main():
         print("RIESGO BASAL ESTANDAR.")
         print("Accion: Continuar con los controles prenatales de rutina.")
         
-    print("=========================================================")
+    print("---------------------------------------------------------")
 
 # Ejecución del programa
 if __name__ == "__main__":
